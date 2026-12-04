@@ -7,7 +7,7 @@ A mobile alarm application designed to prevent accidental dismissal by requiring
 ## Features
 
 - **Challenge-to-dismiss flow:** Requires completing **math**, **memory**, or **logic** challenges before an alarm can be dismissed.
-- **Physical-movement camera challenges:** Integrates **Android Camera APIs** for physical-movement challenges and a challenge-to-dismiss flow designed to reduce accidental dismissal.
+- **Physical-movement camera challenges:** Integrates **Android Camera APIs** and **Google Gemini API** for physical-movement / object-verification challenges and a challenge-to-dismiss flow designed to reduce accidental dismissal.
 - **Persistent native Android alarms:** Uses **high-importance notification channels**, `WakeLock`, and **native Java audio loops** ([`AlarmSoundService.java`](android/app/src/main/java/com/wakeupalarm/app/AlarmSoundService.java)) for persistent alarm behavior under Android power-management conditions.
 - **Cloud sync:** Uses **Cloud Firestore** for storing alarms and dismissal records.
 
@@ -15,7 +15,7 @@ A mobile alarm application designed to prevent accidental dismissal by requiring
 
 - **App Framework:** React, Capacitor
 - **Native Android:** Java (Android Camera APIs, Notification Channels, Foreground Service & Audio Loops)
-- **Database:** Cloud Firestore
+- **AI & Cloud:** Google Gemini API, Cloud Firestore
 
 ## Setup & Build
 
