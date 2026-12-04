@@ -1,74 +1,46 @@
+# Wakeup Alarm App
 
-# ⏰ Wakeup Alarm
+**React · Java · Capacitor · Cloud Firestore**
 
-A powerful, AI-enhanced alarm clock for Android and Web designed to make waking up inevitable. Built with **React**, **Capacitor**, and **TensorFlow.js**, it challenges you to complete tasks—like object detection or math puzzles—before the alarm stops.
+A mobile alarm application for Android and Web designed to prevent accidental dismissal by requiring cognitive or physical-movement challenges before an alarm can be stopped.
 
+## Features
 
+- **Challenge-to-dismiss flow:** Requires completing **math**, **memory**, or **logic** challenges before an alarm can be dismissed.
+- **Physical-movement camera challenges:** Integrates Android Camera APIs with local/AI-assisted object and movement verification so the user must physically get up and interact with their surroundings.
+- **Persistent native Android alarms:** Uses high-importance notification channels (`IMPORTANCE_HIGH`), `AlarmManager` exact-alarm scheduling, `WakeLock`, and native Java audio loops ([`AlarmSoundService.java`](android/app/src/main/java/com/wakeupalarm/app/AlarmSoundService.java)) to keep alarms reliable under Android Doze and power-management conditions.
+- **Cloud sync & analytics:** Stores alarm schedules and dismissal stats in **Cloud Firestore** with Firebase Auth.
 
-## 🚀 Features
+## Tech Stack
 
+- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS
+- **Mobile & Native Bridge:** Capacitor 8, Native Android (**Java**)
+- **Backend & Storage:** Firebase (**Cloud Firestore**, Auth), local SQLite
+- **Camera / AI Challenges:** Android Camera APIs, TensorFlow.js (COCO-SSD), Google Gemini API
 
-- **Object Detection Challenges**: Turn off your alarm by showing your camera a specific object (e.g., a "cup", "bottle", or "laptop") powered by TensorFlow.js (COCO-SSD).
-- **Math Puzzles**: Engage your brain immediately with customizable math challenges.
-- **Native Android Service**: Robust alarm system that works in the background, during Doze mode, and even after device reboots using native Android foreground services.
-- **AI Integration**: Powered by Google Gemini for smart interactions and challenge generation.
-- **Cross-Platform**: Seamless experience across Web and Android (via Capacitor).
-- **Offline Mode**: Local object detection and alarm triggering for reliability without internet.
-- **Cloud Sync**: Firebase integration for syncing your alarms and stats across devices.
-
-## 🛠️ Tech Stack
-
-- **Frontend**: React 19, Vite, Tailwind CSS, Framer Motion
-- **Mobile**: Capacitor 8, Native Android (Java/Kotlin)
-- **AI/ML**: TensorFlow.js (COCO-SSD), Google Gemini API
-- **Backend**: Firebase (Firestore, Auth)
-- **Local Storage**: SQLite (via `better-sqlite3`)
-
-## 📦 Installation
+## Setup & Build
 
 ### Prerequisites
 - Node.js (v18+)
-- Android Studio (for Android builds)
+- Android Studio & Android SDK (for Android builds)
 
-### Setup
-1. **Clone the repository**:
-   ```bash
-   git clone <repository-url>
-   cd wakeup-alarm
-   ```
+### Web Development
+```sh
+npm install
+npm run dev
+```
 
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
+### Android Build (Capacitor + Java)
+```sh
+npm run build
+npx cap sync android
+npx cap open android
+```
 
-3. **Configure Environment**:
-   Create a `.env.local` file and add your Gemini API key:
-   ```env
-   VITE_GEMINI_API_KEY=your_api_key_here
-   ```
+## Key Native & App Files
 
-4. **Run on Web**:
-   ```bash
-   npm run dev
-   ```
-
-### Android Build
-1. **Sync Capacitor**:
-   ```bash
-   npx cap sync
-   ```
-
-2. **Open in Android Studio**:
-   ```bash
-   npx cap open android
-   ```
-
-3. **Build APK/Bundle**: Use Android Studio to build and run on your device.
-
-## 📱 Mobile Specifics
-
-This project includes a custom native Android implementation to bypass common background limitations:
-- **Foreground Service**: Ensures the alarm sound doesn't get killed by the system.
-- **Exact Alarms**: Uses Android's `AlarmManager.setAlarmClock` for down-to-the-second precision.
-- **WakeLock**: Prevents the CPU from sleeping while the alarm is ringing.
+- [`src/components/AlarmRinging.tsx`](src/components/AlarmRinging.tsx) — Challenge-to-dismiss UI flow
+- [`src/services/challengeService.ts`](src/services/challengeService.ts) — Math, memory, logic, and camera challenge logic
+- [`src/firebase.ts`](src/firebase.ts) — Cloud Firestore and Auth configuration
+- [`android/app/src/main/java/com/wakeupalarm/app/AlarmSoundService.java`](android/app/src/main/java/com/wakeupalarm/app/AlarmSoundService.java) — High-importance foreground service, WakeLock, and audio loop
+- [`android/app/src/main/java/com/wakeupalarm/app/AlarmScheduler.java`](android/app/src/main/java/com/wakeupalarm/app/AlarmScheduler.java) — Exact alarm scheduling

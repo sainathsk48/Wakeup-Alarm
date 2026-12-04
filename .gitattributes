@@ -1,0 +1,18 @@
+# Binary assets
+*.apk binary
+*.docx binary
+*.jar binary
+*.keystore binary
+*.png binary
+*.wav binary
+
+# Gradle wrapper tooling
+android/gradlew text eol=lf linguist-vendored
+android/gradlew.bat text eol=crlf linguist-vendored
+android/gradle/** linguist-vendored
+
+# Generated/documentation artifacts
+output/** linguist-documentation
+
+# Primary app languages (React TypeScript/TSX + Native Android Java)
+*.py -linguist-detectable
