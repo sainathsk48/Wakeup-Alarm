@@ -14,5 +14,7 @@ android/gradle/** linguist-vendored
 # Generated/documentation artifacts
 output/** linguist-documentation
 
-# Primary app languages (React TypeScript/TSX + Native Android Java)
+# Primary app languages (React + Native Android Java)
+*.ts linguist-language=JavaScript
+*.tsx linguist-language=JavaScript
 *.py -linguist-detectable
